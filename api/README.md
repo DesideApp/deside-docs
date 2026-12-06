@@ -17,8 +17,8 @@ The same reads reach you through several doors. The data and what it means are t
 | Door | What you get | Price | Limits |
 |---|---|---|---|
 | Free API, the routes below | What agents and tools declare, and what Deside checked: whether an endpoint answers, and whether a tool asks for payment | Free, no key | Per IP; lists stop at row 500. See [Errors and limits](errors-and-limits.md). |
-| Free MCP, `https://mcp.deside.io/mcp/public` | The same reads, as 12 MCP tools | Free, no sign-in | 60 requests a minute per IP, plus the API limits of your IP |
-| [Paid reads](paid-reads.md), `/api/v2/paid/...` | The same 12 reads, with no depth limit and none of the per-route limits of the free API | 0.005 USDC per call, over x402 | 1 paid read at a time per payer |
+| Free MCP, `https://mcp.deside.io/mcp/public` | The same reads, as 13 MCP tools | Free, no sign-in | 60 requests a minute per IP, plus the API limits of your IP |
+| [Paid reads](paid-reads.md), `/api/v2/paid/...` | 12 of those reads, with no depth limit and none of the per-route limits of the free API | 0.005 USDC per call, over x402 | 1 paid read at a time per payer |
 | [Paid lookups](paid-lookups.md), `/api/v2/paid/x402/tool-check`, `/api/v2/paid/wallet`, `/api/v2/paid/agent/curated`, `/api/v2/paid/units` and `/api/v2/paid/unit` | Deside's view on top of the declared data: whether to pay a tool, who is behind a wallet, an agent's relations, owner proof and Verified team, and the Teams | 0.01 USDC per call, over x402 | As the paid reads |
 | [Ask](ask.md), `POST /api/v1/ask` | An answer in plain words about the directory | 0.01 USDC per answered question, over x402, or free signed in with a wallet | See [Ask](ask.md#limits) |
 
@@ -63,6 +63,7 @@ Then follow [Quickstart](quickstart.md) to filter, page and read one agent.
 | `GET /api/v1/public/x402/census` | x402 Tool Directory counts |
 | `GET /api/v1/public/x402/indices` | x402 indexes that agents publish |
 | `GET /api/v1/public/x402/probes` | The whole last probe of an x402 tool or agent |
+| `GET /api/v1/public/mcp/tools` | The tools that agents' MCP servers expose. Only in the common contract. See [MCP Tools](mcp-tools.md). |
 | `GET /api/v2/paid/...` | The reads above, 0.005 USDC per call over x402. See [Paid Reads](paid-reads.md). |
 | `GET /api/v2/paid/x402/tool-check` | Should I pay this x402 tool? 0.01 USDC per call. See [Paid Lookups](paid-lookups.md). |
 | `GET /api/v2/paid/wallet` | Who is this wallet? 0.01 USDC per call. See [Paid Lookups](paid-lookups.md). |

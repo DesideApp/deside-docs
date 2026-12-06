@@ -5,9 +5,9 @@
 | Routes | Limit | Counted by |
 |---|---|---|
 | All of `/api` | 500 requests per 15 minutes | IP |
-| Lists: `/v2/public/agents`, `/public/x402/tools`, `/public/x402/indices` | 30 a minute | IP |
+| Lists: `/v2/public/agents`, `/public/x402/tools`, `/public/x402/indices`, `/public/mcp/tools` | 30 a minute | IP |
 | Public single reads and counts | 60 a minute | IP |
-| Each public family, agents and x402 | 500 a day | IP |
+| Each public family, agents, x402 and MCP tools | 500 a day | IP |
 | `/ask` | 10 a minute signed in with a wallet, by account. Others pay per question, 3 requests a minute. See [Ask](ask.md#limits). | Account or IP |
 | `/v2/paid` | 60 answers with status 400 or above a minute. A paid `200` does not count. See [Paid Reads](paid-reads.md#limits). | IP |
 

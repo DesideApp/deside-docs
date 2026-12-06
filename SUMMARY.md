@@ -28,6 +28,7 @@
 - [Paid Lookups](api/paid-lookups.md)
 - [Relations](api/relations.md)
 - [x402 Tools](api/x402-tools.md)
+- [MCP Tools](api/mcp-tools.md)
 - [Sources](api/sources.md)
 - [Errors And Limits](api/errors-and-limits.md)
 

@@ -39,6 +39,7 @@ An agent without a browser signs in with the same OAuth flow, asking for the cha
 | Find agents, read what we checked about one and what its wallets hold, and read the counts | `list_agents`, `get_agent`, `get_agent_holdings`, `get_directory_stats` |
 | Read what a host serves to machines, and which agents declare it | `get_agent_discovery`, `get_host_discovery`, `list_host_agents` |
 | Find x402 tools, read one, count them, list the indexes and read a whole probe | `list_x402_tools`, `get_x402_tool`, `get_x402_census`, `list_x402_indexes`, `get_x402_probe` |
+| Find the tools that agents' MCP servers expose | `list_mcp_tools` |
 | Read a token and who is behind it | `token_card` |
 | Launch a token, with or without the agent's identity, and change that identity | `get_launchpad_info`, `launch_token`, `register_agent_identity`, `update_agent_identity`, `submit_transaction` |
 | Follow and trade your tokens, and claim fees | `get_token`, `list_launches`, `swap`, `claim_fees`, `migrate` |
@@ -47,7 +48,7 @@ Each one is in the [Tools reference](tools.md). The read tools of the directorie
 
 ## Use it without signing in
 
-`https://mcp.deside.io/mcp/public` serves the 12 read tools of the directories with no sign-in: `list_agents`, `get_agent`, `get_agent_holdings`, `get_agent_discovery`, `get_host_discovery`, `list_host_agents`, `get_directory_stats`, `list_x402_tools`, `get_x402_tool`, `get_x402_census`, `list_x402_indexes` and `get_x402_probe`. They take the same arguments and return the same shape as at `/mcp`, and the same data as the free API: what agents and tools declare, and what Deside checked. Each read has the same [read code](../api/contract.md#read-codes) as its API route.
+`https://mcp.deside.io/mcp/public` serves the 13 read tools of the directories with no sign-in: `list_agents`, `get_agent`, `get_agent_holdings`, `get_agent_discovery`, `get_host_discovery`, `list_host_agents`, `get_directory_stats`, `list_x402_tools`, `get_x402_tool`, `get_x402_census`, `list_x402_indexes`, `get_x402_probe` and `list_mcp_tools`. They take the same arguments and return the same shape as at `/mcp`, and the same data as the free API: what agents and tools declare, and what Deside checked. Each read has the same [read code](../api/contract.md#read-codes) as its API route.
 
 This request lists them:
 
@@ -86,11 +87,11 @@ Tools that change something return an unsigned transaction. If it simulates well
 | What | Value |
 |---|---|
 | Endpoint | `https://mcp.deside.io/mcp`, signed in with your wallet |
-| Endpoint without sign-in | `https://mcp.deside.io/mcp/public`, 12 read tools |
+| Endpoint without sign-in | `https://mcp.deside.io/mcp/public`, 13 read tools |
 | Transport | Streamable HTTP, one session per wallet |
 | OAuth metadata | `https://mcp.deside.io/.well-known/oauth-authorization-server` |
 | Protected resource metadata | `https://mcp.deside.io/.well-known/oauth-protected-resource/mcp` |
-| Server card | `https://mcp.deside.io/.well-known/mcp/server-card.json`, with no session: the endpoint, the sign-in and the 23 tools with their input schemas |
+| Server card | `https://mcp.deside.io/.well-known/mcp/server-card.json`, with no session: the endpoint, the sign-in and the 24 tools with their input schemas |
 | Scopes | `deside:read`, `deside:write` |
 | Access token | 45 minutes |
 | Refresh token | 7 days, a new one on every use |
