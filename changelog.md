@@ -2,7 +2,7 @@
 
 This page records changes to the contracts of the API, the MCP and the Launchpad, newest first, and corrections to these docs. A change that breaks a client says what to do.
 
-## 2026-12-07
+## 2026-12-08
 
 - New: `GET /api/v1/public/mcp/tools` and the MCP tool `list_mcp_tools`, also without sign-in. They list the tools that the MCP servers of directory agents expose, as each server last gave them in `tools/list`, with `live`: the tool is current and its server answered as an open MCP server in a check of the last 7 days. Filters: `q`, `live`, `server` and `agent`. The route only answers in the common contract, with the read code `mcp.tools`. The MCP now has 24 tools, and 13 answer without sign-in. See [MCP Tools](api/mcp-tools.md) and [`list_mcp_tools`](mcp/tools.md#list_mcp_tools).
 

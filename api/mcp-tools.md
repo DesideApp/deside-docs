@@ -25,7 +25,68 @@ curl "https://api.deside.io/api/v1/public/mcp/tools?live=1&limit=1"
 
 **Any other parameter, except `minor` and `cb`, returns `400 unknown filter`.** Without `q`, Live servers come first, then by server host, then by tool name. Without `q`, a page cannot go past row 500: `hasMore` is `false` on the last page you can reach, and a cursor past it answers `400 cursor exceeds the public depth limit`.
 
-EXAMPLE
+Real on 2026-12-08, for `?live=1&limit=1`:
+
+```json
+{
+  "data": [
+    {
+      "name": "get_agent",
+      "title": null,
+      "description": "Get detailed information about a specific agent",
+      "hasInputSchema": true,
+      "live": true,
+      "server": {
+        "url": "https://ack-onchain.dev/api/mcp",
+        "host": "ack-onchain.dev",
+        "authKind": "open",
+        "live": true,
+        "checkedAt": "2026-12-08T01:45:00.718Z",
+        "toolsCount": 5,
+        "toolsMore": false,
+        "toolsCheckedAt": "2026-12-08T01:45:00.718Z"
+      },
+      "agents": {
+        "count": 2,
+        "items": [
+          {
+            "catalogId": "b099da0d-4053-4c6a-839c-b9185905ee8b",
+            "name": "ACK"
+          },
+          {
+            "catalogId": "f7ba8fe9-eb3e-445d-b229-2e07bc4bc927",
+            "name": "ACK"
+          }
+        ]
+      },
+      "firstSeenAt": "2026-12-04T01:45:00.182Z",
+      "lastSeenAt": "2026-12-08T01:45:00.718Z"
+    }
+  ],
+  "page": {
+    "limit": 1,
+    "nextCursor": "eyJrIjoibWNwLXRvb2xzIiwibyI6MSwiZiI6ImFmZWU3MWI2YmJiODQ3OGMifQ.HdmA1U7eAHrhn9yVxDlPdg",
+    "hasMore": true,
+    "total": 3562
+  },
+  "asOf": "2026-12-08T17:36:38.481Z",
+  "about": {
+    "read": "mcp.tools",
+    "definitions": {
+      "data[].live": "True when the tool is current (it came out of the last good read of its server) and the server answered as an open MCP server (no login asked) in Deside's last check of it.",
+      "data[].server.live": "True when the server answered as an open MCP server (no login asked) in Deside's last check of it; it does not look at whether this particular tool is still current.",
+      "data[].server.checkedAt": "When Deside last checked the server.",
+      "data[].server.authKind": "open, oauth or key, from the login the server asked at its last check; null when not known.",
+      "data[].server.toolsCount": "The tools its tools/list gave at toolsCheckedAt; null when Deside never read it.",
+      "data[].server.toolsMore": "True when the list the server gave goes on past toolsCount.",
+      "data[].server.toolsCheckedAt": "When Deside last read the server's tools/list.",
+      "data[].agents": "Agents of the directory that declare this server as their own MCP endpoint; count is how many, items up to 5 of them.",
+      "data[].firstSeenAt": "When this tool first came out of the server's tools/list.",
+      "data[].lastSeenAt": "When this tool last came out of it."
+    }
+  }
+}
+```
 
 | Field | Description |
 |---|---|
