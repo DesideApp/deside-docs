@@ -26,6 +26,7 @@ These routes speak it:
 - `GET /api/v2/public/agents`, `/stats`, `/{ref}` and `/{ref}/profile`.
 - `GET /api/v2/public/agents/{ref}/holdings`, which has no old shape (see [Public agents](public-agents.md#get-ref-holdings)): it always answers in the common contract, with `minor` or without it.
 - `GET /api/v1/public/mcp/tools`, which has no old shape either.
+- `GET /api/v1/public/x402/figures` and `GET /api/v1/public/mcp/figures`, which have no old shape either: the figures Deside saves once a day.
 - `GET /api/v2/public/agents/{ref}/discovery`, `GET /api/v2/public/domains/{host}/discovery` and `GET /api/v2/public/domains/{host}/agents`, which have no old shape either (see [Public agents](public-agents.md#get-ref-discovery) and [Domains](domains.md)).
 
 ## The shape
@@ -116,7 +117,7 @@ Every response puts the code in `about`, next to the data:
 | `about.definitions` | One sentence for each figure or field that needs one, keyed by its path in the response (`data[]` is each item of a list). |
 | `about.paidAccess` | Only on a paid route: what the paid read changes against the free one, or, for a lookup, its price and that it has no free route. |
 
-A list carries `about` at the root, next to `data`: `agents.list`, `domain.agents`, `x402.tools`, `x402.indexes` and `mcp.tools`. An item carries it inside `data`. In `get_directory_stats` it is at `data.agents.about` and `data.x402Tools.about`.
+A list carries `about` at the root, next to `data`: `agents.list`, `domain.agents`, `x402.tools`, `x402.indexes`, `mcp.tools`, `x402.figures` and `mcp.figures`. An item carries it inside `data`. In `get_directory_stats` it is at `data.agents.about` and `data.x402Tools.about`.
 
 **The x402 routes carry `about` only in the common contract**, with `?minor=1.1`. The MCP tools and the paid routes always answer in the contract, so they always carry it.
 
@@ -135,6 +136,8 @@ A list carries `about` at the root, next to `data`: `agents.list`, `domain.agent
 | `x402.census` | `GET /api/v1/public/x402/census` | `get_x402_census` (also at `data.x402Tools` of `get_directory_stats`) | `GET /api/v2/paid/x402/census` | 0.005 USDC |
 | `x402.indexes` | `GET /api/v1/public/x402/indices` | `list_x402_indexes` | `GET /api/v2/paid/x402/indices` | 0.005 USDC |
 | `mcp.tools` | `GET /api/v1/public/mcp/tools` | `list_mcp_tools` | None | Free only |
+| `x402.figures` | `GET /api/v1/public/x402/figures` | `get_x402_figures` | None | Free only |
+| `mcp.figures` | `GET /api/v1/public/mcp/figures` | `get_mcp_figures` | None | Free only |
 | `agent.summary` | `GET /api/v2/public/agents/{ref}` | None | None | Free only |
 | `curated.tool-check` | None | None | `GET /api/v2/paid/x402/tool-check` | 0.01 USDC |
 | `curated.wallet` | None | None | `GET /api/v2/paid/wallet?address=` | 0.01 USDC |
@@ -146,14 +149,14 @@ The five `curated.*` codes are the [paid lookups](paid-lookups.md): they only ex
 
 ## In the MCP
 
-The 13 MCP tools in the table answer in the common contract, with the same `data`, `page` and `asOf` as their free route. `get_agent` returns the profile without the raw registry documents. `get_directory_stats` returns `/agents/stats` and `/x402/census` together: `{ "data": { "agents", "x402Tools" }, "asOf" }`.
+The 15 MCP tools in the table answer in the common contract, with the same `data`, `page` and `asOf` as their free route. `get_agent` returns the profile without the raw registry documents. `get_directory_stats` returns `/agents/stats` and `/x402/census` together: `{ "data": { "agents", "x402Tools" }, "asOf" }`.
 
 You do not send `minor` to the MCP: these tools always answer in the contract. Each one is in the [Tools reference](../mcp/tools.md). A failed one returns `isError: true` with `{ "error": { "code", "message" } }` and the codes above. A missing session or scope still returns `AUTH_REQUIRED` or `insufficient_scope`, as every tool does.
 
-The same 13 tools answer with no sign-in at `https://mcp.deside.io/mcp/public`, with the depth and the limits of the public API.
+The same 15 tools answer with no sign-in at `https://mcp.deside.io/mcp/public`, with the depth and the limits of the public API.
 
 ## The machine-readable reference
 
-`https://api.deside.io/openapi.json` (OpenAPI 3.1) describes 62 public paths. Each operation carries `x-deside-contract`: `common` for the 14 routes on this page, `legacy` for the rest.
+`https://api.deside.io/openapi.json` (OpenAPI 3.1) describes 64 public paths. Each operation carries `x-deside-contract`: `common` for the 16 routes on this page, `legacy` for the rest.
 
-The MCP publishes its server card at `https://mcp.deside.io/.well-known/mcp/server-card.json`, with no session: the endpoint, the sign-in and the 24 tools with their input schemas.
+The MCP publishes its server card at `https://mcp.deside.io/.well-known/mcp/server-card.json`, with no session: the endpoint, the sign-in and the 26 tools with their input schemas.

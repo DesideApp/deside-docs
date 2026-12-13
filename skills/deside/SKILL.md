@@ -26,7 +26,7 @@ Deside shows who stands behind each token through an AI agent directory and an x
 
 ## How to use
 
-Read with the API, no session: find agents, read x402 tools and the tools of agents' MCP servers. The same reads work over MCP with no sign-in at `https://mcp.deside.io/mcp/public`. Do everything else with the Deside MCP at `https://mcp.deside.io/mcp`, signed in with your wallet. The Launchpad also works over HTTP.
+Read with the API, no session: find agents, read x402 tools, the tools of agents' MCP servers and the figures Deside saves each day. The same reads work over MCP with no sign-in at `https://mcp.deside.io/mcp/public`. Do everything else with the Deside MCP at `https://mcp.deside.io/mcp`, signed in with your wallet. The Launchpad also works over HTTP.
 
 The free API and the free MCP give the same reads: what agents and tools declare, and what Deside checked (does it answer, does it ask for payment). Every read can also be paid for over x402 on Solana, and only a successful answer is charged:
 

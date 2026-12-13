@@ -72,7 +72,7 @@ A tool that hits the API limits of your IP returns `rate_limited`, as any contra
 
 | What | Limit |
 |---|---|
-| Signed in, the 14 read tools that read the public API: `list_agents`, `get_agent`, `get_agent_holdings`, `get_agent_discovery`, `get_host_discovery`, `list_host_agents`, `get_directory_stats`, `token_card`, `list_x402_tools`, `get_x402_tool`, `get_x402_census`, `list_x402_indexes`, `get_x402_probe`, `list_mcp_tools` | 20 a minute and 2,000 a day per OAuth client, together |
+| Signed in, the 16 read tools that read the public API: `list_agents`, `get_agent`, `get_agent_holdings`, `get_agent_discovery`, `get_host_discovery`, `list_host_agents`, `get_directory_stats`, `token_card`, `list_x402_tools`, `get_x402_tool`, `get_x402_census`, `list_x402_indexes`, `get_x402_probe`, `list_mcp_tools`, `get_x402_figures`, `get_mcp_figures` | 20 a minute and 2,000 a day per OAuth client, together |
 | Without sign-in, `/mcp/public` | 60 requests a minute per IP, plus the [API limits](../api/errors-and-limits.md) of your IP |
 | Launchpad, per wallet | 60 requests and 2 launches a minute |
 | Launchpad, whole | 600 requests and 30 launches a minute |
