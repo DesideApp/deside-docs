@@ -4,7 +4,8 @@ This page records changes to the contracts of the API, the MCP and the Launchpad
 
 ## 2026-12-22
 
-- Docs: corrections in [Checks](start/checks.md). `blocked` means Deside stopped the call itself; the page said the tool's host blocked it. The x402 table no longer lists web labels, because deside.io now marks only Live tools; the values of `probe.verdict` do not change. Verified team and Matching now say the current rules.
+- Docs: `blocked` means Deside stopped the call itself. [Checks](start/checks.md) said the tool's host blocked it. We do not follow redirects, so one is enough for `blocked`: [probe](api/x402-tools.md#probe) and the entry of 2026-11-22 said more than two.
+- Docs: more corrections in [Checks](start/checks.md). The x402 table no longer lists web labels, because deside.io now marks only Live tools; the values of `probe.verdict` do not change. Verified team and Matching now say the current rules.
 
 ## 2026-12-13
 

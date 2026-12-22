@@ -153,7 +153,7 @@ How we call a tool:
 
 | Field | Description |
 |---|---|
-| `verdict` | `offer`: answered with a price. `no-offer`: answered without asking for payment, or with a payment request we cannot read. `no-endpoint`: the host answers, but this route does not exist (`404`, `405` or `410`). `no-response`: down: no answer (timeout, connection or DNS failure), or the site or its gateway answered `502`, `503`, `504` or `530`. `blocked`: we did not call it, because it points to a private address or uses a scheme or port we do not call, or redirects more than twice. |
+| `verdict` | `offer`: answered with a price. `no-offer`: answered without asking for payment, or with a payment request we cannot read. `no-endpoint`: the host answers, but this route does not exist (`404`, `405` or `410`). `no-response`: down: no answer (timeout, connection or DNS failure), or the site or its gateway answered `502`, `503`, `504` or `530`. `blocked`: we stopped the call ourselves, because the URL is a private address, uses a scheme or port we do not call, or redirects to another URL, which we do not follow. |
 | `at` | When we checked. |
 | `httpStatus` | The status the tool answered with. |
 | `quote` | The price the tool asked: `amount`, `asset`, `network`, and on the single tool `payTo`. |

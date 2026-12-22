@@ -41,7 +41,7 @@ A relation links an agent to a token or a tool, with a `step`:
 | `step` | Shown as | Meaning |
 |---|---|---|
 | `declared` | Declared | The agent names this token or tool as its own. Not proven. |
-| `matches` | Matching | They share a wallet, website or X account, or both name each other. Not proven by the owner. |
+| `matches` | Matching | They share a wallet or a website or, between an agent and a token, an X account. Not proven by the owner. |
 | `proven` | Verified owner | The same owner proved, from their Deside account, that both are theirs. |
 
 Relations are shown on deside.io. Over the API they come in the [paid lookups](../api/paid-lookups.md). See [Relations](../api/relations.md).
@@ -62,7 +62,7 @@ The API and the MCP return the result of our last check of each tool in `probe.v
 | `no-offer` | It answered without asking for payment, or with a payment request we cannot read. |
 | `no-response` | It did not answer, or its site or gateway answered `502`, `503`, `504` or `530`. |
 | `no-endpoint` | Its host answers, but this route does not exist (`404`, `405` or `410`). |
-| `blocked` | We stopped the call ourselves. The tool's URL, or one it redirects to, is a private address or uses a scheme or port we do not call, or it redirects more than twice. It does not mean the tool failed. |
+| `blocked` | We stopped the call ourselves. The tool's URL is a private address, uses a scheme or port we do not call, or redirects to another URL, which we do not follow. It does not mean the tool failed. |
 
 A tool is **Live** (`live`) when its last check got a payment offer and is at most 7 days old. deside.io marks only Live tools.
 
