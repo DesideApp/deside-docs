@@ -79,7 +79,7 @@ All paths start with `https://api.deside.io`.
 | What | Value |
 |---|---|
 | Base URL | `https://api.deside.io` |
-| OpenAPI | `https://api.deside.io/openapi.json`: 58 public paths, the routes on this page among them. Each operation carries `x-deside-contract`, `common` or `legacy`. The paid reads and lookups are not in it: they are listed at `https://api.deside.io/.well-known/x402`. |
+| OpenAPI | `https://api.deside.io/openapi.json`: 64 public paths, the routes on this page among them. Each operation carries `x-deside-contract`, `common` or `legacy`. The paid reads and lookups are not in it: they are listed at `https://api.deside.io/.well-known/x402`. |
 | Response format | JSON, field names in English |
 
 ## Next steps
