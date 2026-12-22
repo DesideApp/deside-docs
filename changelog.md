@@ -2,6 +2,10 @@
 
 This page records changes to the contracts of the API, the MCP and the Launchpad, newest first, and corrections to these docs. A change that breaks a client says what to do.
 
+## 2026-12-22
+
+- Docs: corrections in [Checks](start/checks.md). `blocked` means Deside stopped the call itself; the page said the tool's host blocked it. The x402 table no longer lists web labels, because deside.io now marks only Live tools; the values of `probe.verdict` do not change. Verified team and Matching now say the current rules.
+
 ## 2026-12-13
 
 - New: the MCP tools `get_x402_figures` and `get_mcp_figures`, also without sign-in. They read the same rows as the two routes of 2026-12-09, with `days` (1 to 365). The MCP now has 26 tools, and 15 answer without sign-in. See [Daily figures](mcp/tools.md#daily-figures).

@@ -10,7 +10,7 @@ Every agent and tool in Deside carries two kinds of fact: what it **declares**, 
 | **Declared** | `services[]` | The registry says so. We have not checked it. |
 | **Live** | `services[].live`, `status.state = "responds"` | At least one declared endpoint replied to a real call on its own protocol. |
 | **Connected** | `connected` in the counts and as a filter of the agent list, `connected` in Ask, `code` of the [claim route](../api/public-agents.md#get-public-claim-type-id) | The owner signed in to Deside and proved, by signing, that the agent is theirs. |
-| **Verified team** | None: shown on deside.io only | The Deside account that owns the agent is a team: the account has at least one token verified by its creator wallet, its X or its domain, and a proven domain or X. Deside computes it; nobody sets it by hand. |
+| **Verified team** | None: shown on deside.io only | The Deside account that owns the agent has a token connected to it in one of two ways. With the wallet that created the token: the account signed with that wallet, and also proved the website the token lists or linked the X account it lists. Without that wallet: the account proved the website the token lists, linked the X account it lists and added the token's address in Identity, under Your token. If that website has a `deside.json`, the token has to be in it. |
 
 **Live does not mean good.** It tells you the agent answers, not that it does its job well. **Connected does not mean online.** It is a fact about the owner, not about the agent's uptime. **Verified team is about the owner's account**, not about the agent's quality.
 
@@ -41,7 +41,7 @@ A relation links an agent to a token or a tool, with a `step`:
 | `step` | Shown as | Meaning |
 |---|---|---|
 | `declared` | Declared | The agent names this token or tool as its own. Not proven. |
-| `matches` | Matching | Same wallet or same website. Not proven by the owner. |
+| `matches` | Matching | They share a wallet, website or X account, or both name each other. Not proven by the owner. |
 | `proven` | Verified owner | The same owner proved, from their Deside account, that both are theirs. |
 
 Relations are shown on deside.io. Over the API they come in the [paid lookups](../api/paid-lookups.md). See [Relations](../api/relations.md).
@@ -54,15 +54,19 @@ Relations are shown on deside.io. Over the API they come in the [paid lookups](.
 
 ## x402 tools
 
-| `probe.verdict` | Shown as | Meaning |
-|---|---|---|
-| `offer` | Quotes a price | It answered with a payment offer. |
-| `no-offer` | Responds, no price | It answered, but asked for no payment. |
-| `no-response` | Down | It did not answer at its address. |
-| `blocked` | Blocked | Its host blocked our check. |
-| `no-endpoint` | No such route | Its host answers, but this route does not exist. |
+The API and the MCP return the result of our last check of each tool in `probe.verdict`:
 
-**The check reads the payment request and does not pay.** `probe.comparison` says whether the price and wallet it asked match the catalog's.
+| `probe.verdict` | Meaning |
+|---|---|
+| `offer` | It answered with a payment offer. |
+| `no-offer` | It answered without asking for payment, or with a payment request we cannot read. |
+| `no-response` | It did not answer, or its site or gateway answered `502`, `503`, `504` or `530`. |
+| `no-endpoint` | Its host answers, but this route does not exist (`404`, `405` or `410`). |
+| `blocked` | We stopped the call ourselves. The tool's URL, or one it redirects to, is a private address or uses a scheme or port we do not call, or it redirects more than twice. It does not mean the tool failed. |
+
+A tool is **Live** (`live`) when its last check got a payment offer and is at most 7 days old. deside.io marks only Live tools.
+
+**The check reads the payment request and does not pay.** `probe.comparison` says whether the price and wallet it asked match the catalog's. See [probe](../api/x402-tools.md#probe).
 
 ## What we do not measure
 
