@@ -100,7 +100,7 @@ Returns the list fields plus `status` (`state`, `since`, `probedAt`), `descripti
 curl "https://api.deside.io/api/v2/public/agents/deside/profile"
 ```
 
-The same profile as the MCP tool `get_agent` and the paid read `/api/v2/paid/agent`: what the agent declares and what Deside checked. It has the fields above, with every service the agent declares in its order (`name`, `kind`, `url`, `value`, `status`, `live`, `checkedAt`, `version`, `sources`; `live` is `null` when not checked), plus `token` (the token the agent itself declares, `status` `declared` or `none`), `holdings` (`owner` and `agent`: `status`, `wallet`, `refreshedAt`, `totalUsd`, `assetCount`, `assets[]`, `nftCount`), `onchain`, `onSolana`, `capabilities`, `domains`, `mcpSessionActive` and `about` (`read` is `agent.profile`). Same `{ref}`, redirects, errors and limits as one agent.
+The same profile as the MCP tool `get_agent` and the paid read `/api/v2/paid/agent`: what the agent declares and what Deside checked. It has the fields above, with every service the agent declares in its order (`name`, `kind`, `url`, `value`, `status`, `live`, `checkedAt`, `version`, `sources`; `live` is `null` when not checked), plus `token` (the token the agent itself declares, `status` `declared` or `none`), `holdings` (`owner` and `agent`: `status`, `wallet`, `refreshedAt`, `totalUsd`, `assetCount`, `truncated`, `assets[]`, `nftCount`), `onchain`, `onSolana`, `capabilities`, `domains`, `mcpSessionActive` and `about` (`read` is `agent.profile`). Same `{ref}`, redirects, errors and limits as one agent.
 
 ## Agent counts
 
@@ -140,7 +140,7 @@ Takes `{ref}` (the `id` or the `slug`). **This route has no old shape: it always
 | `role`, `wallet` | `owner` or `agent`, and the address. |
 | `status`, `reason` | `available`, `empty`, `unavailable`, `refreshing`, `stale` or `error`, and why. `unavailable` with `no_holdings_snapshot` means we have no read of that wallet, not that it is empty. |
 | `checkedAt`, `stale` | When we read the wallet on Solana, and `true` after 7 days. Both `null` with no read. |
-| `totalUsd`, `assetCount`, `hiddenAssetCount`, `truncated` | Value in USD as text, assets listed, dust assets left out, and whether the list was cut. |
+| `totalUsd`, `assetCount`, `hiddenAssetCount`, `truncated` | Value in USD as text, assets listed, dust assets left out, and `true` when Deside did not read the wallet whole (the total and the counts are then at least that much, and the assets listed may not be its largest). |
 | `assets[]` | `mint`, `kind`, `symbol`, `name`, `image`, `decimals`, `amount` (text), `usd` (text), `priceUsd`. |
 | `nfts` | `count`, `collectionCount` and `collections[]` (`collection`, `name`, `image`, `count`). |
 

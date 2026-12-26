@@ -2,6 +2,11 @@
 
 This page records changes to the contracts of the API, the MCP and the Launchpad, newest first, and corrections to these docs. A change that breaks a client says what to do.
 
+## 2026-12-26
+
+- Changed: `truncated` in the holdings of a wallet is now `true` when Deside did not read the wallet whole. `totalUsd` and the counts are then at least that much, and the assets listed may not be its largest. If you show `totalUsd`, show it as a minimum when `truncated` is `true`. See [`/{ref}/holdings`](api/public-agents.md#get-ref-holdings).
+- New: `holdings.owner` and `holdings.agent` in `/{ref}/profile` also carry `truncated`. For a wallet last read before 2026-12-26 it can still be `false` there; `/{ref}/holdings` already gives the right value.
+
 ## 2026-12-22
 
 - Docs: `blocked` means Deside stopped the call itself. [Checks](start/checks.md) said the tool's host blocked it. We do not follow redirects, so one is enough for `blocked`: [probe](api/x402-tools.md#probe) and the entry of 2026-11-22 said more than two.

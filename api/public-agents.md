@@ -244,7 +244,7 @@ It has the fields of [GET /{ref}](#get-ref), with `services[]` in full, and thes
 |---|---|
 | `services[]` | Every service the agent declares, in the order it declares them: `name`, `kind`, `url`, `value`, `status`, `live`, `checkedAt`, `version` and `sources`. `live` is `true` when it answered our last check, `false` when it did not, and `null` when we have not checked it. An x402 service also has `x402` and `probe`, as above. |
 | `token` | The token the agent itself declares: `status`, `mint`, `name`, `symbol`, `image`, `decimals`, `supply`. `status` is `declared`, or `none` when it declares none. Deside does not infer it. |
-| `holdings.owner`, `holdings.agent` | Per declared wallet, as we last read it on-chain: `status`, `wallet`, `refreshedAt`, `totalUsd`, `assetCount`, `assets[]` and `nftCount`, or `null`. The detail is in [`/{ref}/holdings`](#get-ref-holdings). |
+| `holdings.owner`, `holdings.agent` | Per declared wallet, as we last read it on-chain: `status`, `wallet`, `refreshedAt`, `totalUsd`, `assetCount`, `truncated`, `assets[]` and `nftCount`, or `null`. `truncated` is `true` when Deside did not read the wallet whole. The detail is in [`/{ref}/holdings`](#get-ref-holdings). |
 | `onchain` | `identity`, `owner`, `authority`, `agentWallet` and `explorer` link. |
 | `onSolana` | Metaplex agents only: `collection` and `updateAuthority`. Otherwise `null`. |
 | `capabilities`, `domains` | Declared in the registries. |
@@ -326,7 +326,7 @@ Real on 2026-11-02, trimmed to one asset and one collection:
 | `checkedAt`, `stale` | When we read the wallet on Solana, and `true` after 7 days. Both `null` with no read. |
 | `totalUsd` | Value in USD, as text. `null` with no price. |
 | `assetCount`, `hiddenAssetCount` | Assets listed, and dust assets left out of the list. |
-| `truncated` | `true` when the list was cut. |
+| `truncated` | `true` when Deside did not read the wallet whole: `totalUsd` and the counts are at least that much, and the assets listed may not be its largest. Leaving dust assets out does not make it `true`. |
 | `assets[]` | `mint`, `kind` (`native`, `fungible`, `token2022` or `unknown`), `symbol`, `name`, `image`, `decimals`, `amount` (text), `usd` (text), `priceUsd`. |
 | `nfts` | `count`, `collectionCount` and `collections[]` with `collection`, `name`, `image` and `count`. |
 | `about` | Inside `data`: `read` is `agent.holdings`, and `definitions` has one sentence per field, keyed by its path inside `data`. |
